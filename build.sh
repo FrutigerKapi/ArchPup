@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "=== Building ArchPup 26.0.1 (Frutiger Aero Stable Edition) ==="
+echo "=== Building ArchPup 26.12.21 (Frutiger Aero Edition) ==="
 WORK_DIR="/home/runner/archpup-build"
 ISO_DIR="${WORK_DIR}/iso"
 ROOTFS="${WORK_DIR}/rootfs"
@@ -107,15 +107,15 @@ cp "${ROOTFS}/usr/share/pixmaps/archpup.png" "${ROOTFS}/usr/share/icons/hicolor/
 cp "${ROOTFS}/usr/share/pixmaps/archpup.png" "${ROOTFS}/usr/share/icons/hicolor/48x48/apps/archpup.png"
 cp "${ROOTFS}/usr/share/pixmaps/archpup-menu.png" "${ROOTFS}/usr/share/icons/hicolor/24x24/apps/archpup.png"
 
-# Configure ArchPup 26.0.1 OS Identification (Replaces generic Arch Linux branding)
+# Configure ArchPup 26.12.21 OS Identification (Replaces generic Arch Linux branding)
 cat << 'EOF' > "${ROOTFS}/etc/os-release"
 NAME="ArchPup"
-PRETTY_NAME="ArchPup 26.0.1"
+PRETTY_NAME="ArchPup 26.12.21"
 ID=archpup
 ID_LIKE=arch
-BUILD_ID=26.0.1
-VERSION="26.0.1 (Frutiger Aero Edition)"
-VERSION_ID="26.0.1"
+BUILD_ID=26.12.21
+VERSION="26.12.21 (Frutiger Aero Edition)"
+VERSION_ID="26.12.21"
 ANSI_COLOR="0;36"
 HOME_URL="https://github.com/FrutigerKapi/ArchPup"
 SUPPORT_URL="https://github.com/FrutigerKapi/ArchPup"
@@ -126,16 +126,16 @@ EOF
 cp "${ROOTFS}/etc/os-release" "${ROOTFS}/usr/lib/os-release" 2>/dev/null || true
 
 cat << 'EOF' > "${ROOTFS}/etc/lsb-release"
-LSB_VERSION=26.0.1
+LSB_VERSION=26.12.21
 DISTRIB_ID=ArchPup
-DISTRIB_RELEASE=26.0.1
+DISTRIB_RELEASE=26.12.21
 DISTRIB_CODENAME=archpup
-DISTRIB_DESCRIPTION="ArchPup 26.0.1"
+DISTRIB_DESCRIPTION="ArchPup 26.12.21"
 EOF
 
-echo "ArchPup 26.0.1" > "${ROOTFS}/etc/arch-release"
-echo 'ArchPup 26.0.1 (\l)' > "${ROOTFS}/etc/issue"
-echo "ArchPup 26.0.1" > "${ROOTFS}/etc/issue.net"
+echo "ArchPup 26.12.21" > "${ROOTFS}/etc/arch-release"
+echo 'ArchPup 26.12.21 (\l)' > "${ROOTFS}/etc/issue"
+echo "ArchPup 26.12.21" > "${ROOTFS}/etc/issue.net"
 
 # Configure custom Fastfetch banner
 mkdir -p "${ROOTFS}/root/.config/fastfetch" "${ROOTFS}/etc/fastfetch"
@@ -154,7 +154,7 @@ cat << 'EOF' > "${ROOTFS}/etc/archpup-ascii.txt"
       \            /
        '\        /'
           '---'
-      ArchPup 26.0.1
+      ArchPup 26.12.21
 EOF
 
 cat << 'EOF' > "${ROOTFS}/root/.config/fastfetch/config.jsonc"
@@ -591,7 +591,7 @@ fi
 
 ANS=$(yad --form --title="QuickSetup - First Run Settings" --window-icon="/usr/share/pixmaps/archpup.png" --image="/usr/share/pixmaps/archpup.png" \
   --width=450 --center \
-  --text="<b>Welcome to ArchPup 26.0.1!</b>\nConfigure your basic regional and network settings:" \
+  --text="<b>Welcome to ArchPup 26.12.21!</b>\nConfigure your basic regional and network settings:" \
   --field="Hostname:" "archpup" \
   --field="Timezone:CB" "UTC!Europe/London!Europe/Amsterdam!America/New_York!America/Los_Angeles!Asia/Tokyo" \
   --field="Keyboard Layout:CB" "us!uk!de!fr!es" \
@@ -791,7 +791,7 @@ conky.text = [[
 ${color #38bdf8}${font Sans:size=28:bold}${time %H:%M}${font}${color}
 ${color #38bdf8}${font Sans:size=11:bold}${time %A %d %B %Y}${font}${color}
 ${color #64748b}${hr 1}${color}
-${color #94a3b8}OS:${color} ArchPup 26.0.1
+${color #94a3b8}OS:${color} ArchPup 26.12.21
 ${color #94a3b8}Kernel:${color} $kernel
 ${color #94a3b8}RAM Usage:${color} $mem / $memmax
 ${color #94a3b8}CPU Usage:${color} $cpu%
@@ -986,13 +986,13 @@ TIMEOUT 50
 PROMPT 1
 
 LABEL archpup
-  MENU LABEL ArchPup 26.0.1 (Live RAM Mode - Default)
+  MENU LABEL ArchPup 26.12.21 (Live RAM Mode - Default)
   KERNEL /boot/vmlinuz
   INITRD /boot/initramfs.img
   APPEND archisobasedir=arch archisolabel=ARCHPUP_26 quiet
 
 LABEL archpup_persist
-  MENU LABEL ArchPup 26.0.1 (Persistent Mode - Requires ARCHPUP_SAVE disk)
+  MENU LABEL ArchPup 26.12.21 (Persistent Mode - Requires ARCHPUP_SAVE disk)
   KERNEL /boot/vmlinuz
   INITRD /boot/initramfs.img
   APPEND archisobasedir=arch archisolabel=ARCHPUP_26 cow_label=ARCHPUP_SAVE quiet
@@ -1002,9 +1002,9 @@ xorriso -as mkisofs -iso-level 3 -R -J -l \
   -volid "ARCHPUP_26" \
   -b isolinux/isolinux.bin -c isolinux/boot.cat \
   -no-emul-boot -boot-load-size 4 -boot-info-table \
-  -o "${OUT_DIR}/ArchPup-26.0.1-x86_64.iso" "${ISO_DIR}"
+  -o "${OUT_DIR}/ArchPup-26.12.21-x86_64.iso" "${ISO_DIR}"
 
-isohybrid "${OUT_DIR}/ArchPup-26.0.1-x86_64.iso" 2>/dev/null || true
+isohybrid "${OUT_DIR}/ArchPup-26.12.21-x86_64.iso" 2>/dev/null || true
 
-echo "=== Build Complete! ISO generated at ${OUT_DIR}/ArchPup-26.0.1-x86_64.iso ==="
+echo "=== Build Complete! ISO generated at ${OUT_DIR}/ArchPup-26.12.21-x86_64.iso ==="
 
